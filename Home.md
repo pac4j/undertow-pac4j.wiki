@@ -1,1 +1,1 @@
-Welcome to the undertow-pac4j wiki!
+* [Release notes](https://github.com/pac4j/undertow-pac4j/wiki/Release-notes)
