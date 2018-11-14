@@ -1,3 +1,5 @@
+### 1) Using the `exchange.getSecurityContext().getAuthenticatedAccount()`
+
 Like for any Undertow web application, you can get the authenticated user via the `exchange.getSecurityContext().getAuthenticatedAccount()`.
 If the user is authenticated, the appropriate account will be stored in the context as a `Pac4jAccount`,
 on which you can get the main profile (`getProfile` method) or all profiles (`getProfiles` method) of the authenticated user:
@@ -11,6 +13,8 @@ if (securityContext != null) {
   }
 }
 ```
+
+### 2) Using the `ProfileManager`
 
 In fact, the Undertow `SecurityContext` is populated by the `SecurityHandler`, so you may need to use the `AnonymousClient` or directly the regular pac4j `ProfileManager` for anonymous urls:
 
