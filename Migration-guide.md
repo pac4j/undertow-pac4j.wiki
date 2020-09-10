@@ -2,6 +2,8 @@
 
 Version 4.x of pac4j is now required.
 
+The `UndertowNopHttpActionAdapter` component is renamed as `UndertowHttpActionAdapter` and performs a real HTTP adaptation.
+
 ### 2.0 -> 3.0
 
 Version 3.x of pac4j is now required.
