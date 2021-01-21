@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 4.1.0**:
+- Using Undertow attachments for request attributes instead of serializing them in path parameters
+
 **Version 4.0.0**:
 - Upgrade to pac4j v4
 - Update to Undertow v2.1
