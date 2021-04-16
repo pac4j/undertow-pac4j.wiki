@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 4.1.1**:
+- [SECURITY] Fix the session renewal
+- Update to pac4j v4.4
+
 **Version 4.1.0**:
 - Using Undertow attachments for request attributes instead of serializing them in path parameters
 - Upgrade to pac4j v4.3
