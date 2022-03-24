@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 5.0.0**:
+- Update to pac4j v5.4
+
 **Version 4.1.1**:
 - [SECURITY] Fix the session renewal
 - Update to pac4j v4.4
