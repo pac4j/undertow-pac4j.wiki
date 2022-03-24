@@ -1,6 +1,6 @@
-You need to define the authentication mechanisms (`Client`) and authorization checks (`Authorizer`) you want.
+You need to define the security configuration (authentication and authorization mechanisms) in a `Config` component.
 
-The configuration (`org.pac4j.core.config.Config`) contains all the clients and authorizers required by the application to handle security.
+**>> Read the [documentation](http://www.pac4j.org/docs/config.html) of the `Config` component**.
 
 It must be built via a configuration factory (`org.pac4j.core.config.ConfigFactory`):
 
@@ -24,19 +24,7 @@ public class DemoConfigFactory implements ConfigFactory {
         final FacebookClient facebookClient = new FacebookClient(fbId, fbSecret);
         final TwitterClient twitterClient = new TwitterClient(twId, twSecret);
 
-        final FormClient formClient = new FormClient("http://localhost:8080/loginForm.html", new SimpleTestUsernamePasswordAuthenticator());
-        final IndirectBasicAuthClient indirectBasicAuthClient = new IndirectBasicAuthClient(new SimpleTestUsernamePasswordAuthenticator());
-
-        final CasConfiguration casConfiguration = new CasConfiguration("https://casserverpac4j.herokuapp.com/login");
-        final CasClient casClient = new CasClient(casConfiguration);
-
-        ParameterClient parameterClient = new ParameterClient("token", new JwtAuthenticator(DemoServer.JWT_SALT));
-        parameterClient.setSupportGetRequest(true);
-        parameterClient.setSupportPostRequest(false);
-
-        final DirectBasicAuthClient directBasicAuthClient = new DirectBasicAuthClient(new SimpleTestUsernamePasswordAuthenticator());
-
-        final AnonymousClient anonymousClient = new AnonymousClient();
+...
 
         final Clients clients = new Clients("http://localhost:8080/callback", saml2Client, facebookClient, twitterClient,
                 formClient, indirectBasicAuthClient, casClient, parameterClient, directBasicAuthClient, oidcClient, anonymousClient);
@@ -49,10 +37,4 @@ public class DemoConfigFactory implements ConfigFactory {
 }
 ```
 
-`http://localhost:8080/callback` is the url of the callback endpoint, which is only necessary for indirect clients.
-
-Notice that you can define:
-
-1) a specific [`SessionStore`](http://www.pac4j.org/docs/session-store.html) using the `setSessionStore(sessionStore)` method (by default, it uses the `UndertowSessionStore` which relies on the Undertow session configuration)
-
-2) specific [matchers](http://www.pac4j.org/docs/matchers.html) via the `addMatcher(name, Matcher)` method.
+See a [full example here](https://github.com/pac4j/undertow-pac4j-demo/blob/master/src/main/java/org/pac4j/demo/undertow/DemoConfigFactory.java).
