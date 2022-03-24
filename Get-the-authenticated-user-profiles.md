@@ -9,23 +9,20 @@ SecurityContext securityContext = exchange.getSecurityContext();
 if (securityContext != null) {
   Account account = securityContext.getAuthenticatedAccount();
   if (account instanceof Pac4jAccount) {
-    List<CommonProfile> = ((Pac4jAccount) account).getProfiles();
+    List<UserProfile> = ((Pac4jAccount) account).getProfiles();
   }
 }
 ```
 
 ### 2) Using the `ProfileManager`
 
-In fact, the Undertow `SecurityContext` is populated by the `SecurityHandler`, so you may need to use the `AnonymousClient` or directly the regular pac4j `ProfileManager` for anonymous urls:
+Alternatively, you can get the profile of the authenticated user using the `UndertowProfileManager`.
+
+**>> Read the [documentation](http://www.pac4j.org/docs/profile-manager.html) of the `ProfileManager` component**.
 
 ```java
 UndertowWebContext context = new UndertowWebContext(exchange);
-ProfileManager manager = new ProfileManager(context);
-Optional<CommonProfile> profile = manager.get(true);
-```
-
-The retrieved profile is at least a `CommonProfile`, from which you can retrieve the most common attributes that all profiles share. But you can also cast the user profile to the appropriate profile according to the provider used for authentication. For example, after a Facebook authentication:
-
-```java
-FacebookProfile facebookProfile = (FacebookProfile) commonProfile;
+UndertowSessionStore sessionStore = new UndertowSessionStore(exchange);
+ProfileManager manager = new UndertowProfileManager(context, sessionStore);
+Optional<UserProfile> profile = manager.getProfile();
 ```
