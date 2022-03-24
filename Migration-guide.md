@@ -1,3 +1,9 @@
+### -> 5.x
+
+Version 5.x of pac4j is now required. JDK 11 is required too.
+
+The `multiProfile` and `saveInSession` options are now removed from the filters and handled at the `Client` level.
+
 ### 3.0 -> 4.0
 
 Version 4.x of pac4j is now required.
