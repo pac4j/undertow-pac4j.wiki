@@ -1,7 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **Version 6.1.0**:
-- Upgrade to pac4j v6.5 and Undertow v2.4
+- Upgrade to pac4j v6.5
+- Compatible with Undertow v2.0 to v2.4
+- Fix the session cookies with Undertow v2.4 (`NumberFormatException`)
 - [SECURITY] Fix the session renewal when the session cookie is not named `JSESSIONID`: the session identifier was not changed
 - Fix the back-channel logout (`ClassCastException` on the trackable session)
 - The prefix of the `UndertowSessionStore` is applied to the session attributes
