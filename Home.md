@@ -13,6 +13,6 @@
 
 ---
 
-* [Release notes](https://github.com/pac4j/undertow-pac4j/wiki/Release-Notes)
+* [Release notes](https://github.com/pac4j/undertow-pac4j/wiki/Release-notes)
 * [Migration guide](https://github.com/pac4j/undertow-pac4j/wiki/Migration-guide)
 * [Next version](https://github.com/pac4j/undertow-pac4j/wiki/Next-version)

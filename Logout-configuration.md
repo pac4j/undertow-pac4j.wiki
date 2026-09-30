@@ -8,4 +8,6 @@ Example:
 path.addExactPath("/logout", new LogoutHandler(config, "/?defaulturlafterlogout"));
 ```
 
-The default internal components of the `LogoutHandler` are: `UndertowSessionStore`, `UndertowHttpActionAdapter.INSTANCE`, `DefaultLogoutLogic.INSTANCE` and `UndertowContextFactory.INSTANCE`.
+The `LogoutHandler` constructors accept the `config`, the `defaultUrl` and the `logoutUrlPattern`. The `localLogout`, `destroySession`, `centralLogout` options and a specific `LogoutLogic` can be defined via setters.
+
+Unless they are already defined in the `config`, the internal components are: `UndertowContextFactory.INSTANCE`, `UndertowSessionStoreFactory.INSTANCE` (the `UndertowSessionStore`), `UndertowHttpActionAdapter.INSTANCE`, `DefaultLogoutLogic.INSTANCE` and the `UndertowProfileManager` as profile manager.

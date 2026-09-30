@@ -1,3 +1,13 @@
+### 6.0 -> 6.1
+
+The `CallbackHandler` no longer uses the first client as the default client. If the callback URL does not identify the client and you have several indirect clients, define the `defaultClient` via the `CallbackHandler.build(config, defaultUrl, renewSession, defaultClient, callbackLogic)` method.
+
+The `SecurityHandler` no longer forces the `UndertowProfileManager`: it's only the default profile manager. If you define your own `ProfileManagerFactory`, the Undertow security context is populated only if your profile manager extends the `UndertowProfileManager`.
+
+The session renewal changes the session identifier of the existing session (the Undertow session listeners receive a `sessionIdChanged` event) instead of creating a new session. The `sessionCookieName` property of the `UndertowSessionStore` is deprecated and no longer used.
+
+Like the `CallbackHandler`, the `SecurityHandler` parses the URL-encoded form parameters: they are available in the `FormDataParser.FORM_DATA` exchange attachment, not in the raw request body.
+
 ### -> 6.x
 
 Version 6.x of pac4j is now required. JDK 17 is required too.

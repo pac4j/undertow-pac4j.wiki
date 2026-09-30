@@ -1,5 +1,20 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 6.1.0**:
+- Upgrade to pac4j v6.5 and Undertow v2.4
+- [SECURITY] Fix the session renewal when the session cookie is not named `JSESSIONID`: the session identifier was not changed
+- Fix the back-channel logout (`ClassCastException` on the trackable session)
+- The prefix of the `UndertowSessionStore` is applied to the session attributes
+- The specific logics given to the `SecurityHandler`, `CallbackHandler` and `LogoutHandler` are used
+- The `CallbackHandler` no longer uses the first client as default client and has a new `build` method to define the `renewSession` and `defaultClient` options
+- The `UndertowProfileManager` is a default setting and no longer overrides a profile manager factory defined in the `config`
+- The `Pac4jAccount` is serializable
+- The `SecurityHandler` parses the URL-encoded form parameters
+- The `LogoutHandler` runs in blocking mode outside the IO thread
+- Explicit error when no `SessionAttachmentHandler` is defined and a web session is required
+- The query string parameters come before the form parameters and their values are merged
+- Fix duplicated `Content-Type` headers
+
 **Version 6.0.1**:
 - Set SameSite policy for Cookie
 

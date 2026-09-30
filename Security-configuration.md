@@ -2,20 +2,20 @@ You need to define the security configuration (authentication and authorization 
 
 **>> Read the [documentation](http://www.pac4j.org/docs/config.html) of the `Config` component**.
 
-It must be built via a configuration factory (`org.pac4j.core.config.ConfigFactory`):
+It can be built via a configuration factory (`org.pac4j.core.config.ConfigFactory`):
 
 ```java
 public class DemoConfigFactory implements ConfigFactory {
 
-    public Config build() {
+    public Config build(final Object... parameters) {
         final OidcConfiguration oidcConfiguration = new OidcConfiguration();
         oidcConfiguration.setClientId(clientId);
         oidcConfiguration.setSecret(secret);
         oidcConfiguration.setDiscoveryURI("https://accounts.google.com/.well-known/openid-configuration");
-        final OidcClient<OidcProfile> oidcClient = new OidcClient<>(oidcConfiguration);
-        oidcClient.setAuthorizationGenerator((context, profile) -> {profile.addRole("ROLE_ADMIN"); return profile;});
+        final OidcClient oidcClient = new OidcClient(oidcConfiguration);
+        oidcClient.addAuthorizationGenerator((ctx, profile) -> { profile.addRole("ROLE_ADMIN"); return Optional.of(profile); });
 
-        final SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:metadata-okta.xml");
+        final SAML2Configuration cfg = new SAML2Configuration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:metadata-okta.xml");
         cfg.setMaximumAuthenticationLifetime(3600);
         cfg.setServiceProviderEntityId("http://localhost:8080/callback?client_name=SAML2Client");
         cfg.setServiceProviderMetadataPath("sp-metadata.xml");
