@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 6.1.1**:
+- Upgrade to pac4j v6.6
+- [SECURITY] Security fix
+
 **Version 6.1.0**:
 - Upgrade to pac4j v6.5
 - Support of Undertow v2.4
